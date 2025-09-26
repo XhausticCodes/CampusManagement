@@ -1,0 +1,33 @@
+package edu.infosys.lostAndFoundApplication.dao;
+
+import java.util.List;
+
+import edu.infosys.lostAndFoundApplication.bean.Description;
+
+public class DescriptionDaoImpl implements DescriptionDao {
+
+	@Override
+	public void save(Description description) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public List<Description> findAll() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Description findById(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void deleteById(Long id) {
+		// TODO Auto-generated method stub
+
+	}
+
+}
