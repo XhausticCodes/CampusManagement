@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import edu.infosys.lostAndFoundApplication.bean.LostFoundItem;
 import edu.infosys.lostAndFoundApplication.dao.LostFoundItemDao;
+import edu.infosys.lostAndFoundApplication.service.CampusUserService;
 
 @RestController
 @RequestMapping("/lost-found/")
@@ -23,6 +24,9 @@ public class LostFoundItemController {
 
 	@Autowired
 	  private LostFoundItemDao lostFoundItemDao;
+	
+	@Autowired
+	private CampusUserService service;
 	  
 	  @GetMapping("/item")
 	  public List<LostFoundItem> getAllItems(){
@@ -51,14 +55,25 @@ public class LostFoundItemController {
 		public Long itemIdGenerator() {
 			return lostFoundItemDao.generateId();
 		}
+	  
 	  @GetMapping("/not-found")
-		public List<LostFoundItem> notFoundItemList() {
-			
-			return lostFoundItemDao.notFoundItemList();
+		public List<LostFoundItem> LostItemList() {
+			return lostFoundItemDao.LostItemList();
 		}
 	  @GetMapping("/found")
 		public List<LostFoundItem> foundItemList() {
 			// TODO Auto-generated method stub
 			return lostFoundItemDao.foundItemList();
+		}
+	  @GetMapping("/lost")
+		public List<LostFoundItem> LostItemListByUser(){
+		  String username=service.getUserId();
+			return lostFoundItemDao.LostItemListByUser(username);
+		}
+		
+	  @GetMapping("/lostFound")
+		public List<LostFoundItem> foundItemListByUser(){
+		  String username = service.getUserId();
+			return lostFoundItemDao.foundItemListByUser(username);
 		}
 }

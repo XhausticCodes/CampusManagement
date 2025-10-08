@@ -2,6 +2,7 @@ package edu.infosys.lostAndFoundApplication.dao;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
@@ -11,6 +12,7 @@ import edu.infosys.lostAndFoundApplication.bean.LostFoundItem;
 @Repository
 public class LostFoundItemDaoImpl implements LostFoundItemDao {
 
+	@Autowired
 	private LostFoundItemRepository repository;
 	
 	@Override
@@ -35,8 +37,8 @@ public class LostFoundItemDaoImpl implements LostFoundItemDao {
 	}
 
 	@Override
-	public List<LostFoundItem> notFoundItemList() {
-		return repository.notFoundItemList();
+	public List<LostFoundItem> LostItemList() {
+		return repository.LostItemList();
 	}
 
 	@Override
@@ -53,5 +55,14 @@ public class LostFoundItemDaoImpl implements LostFoundItemDao {
 	public void deleteById(Long id) {
 		repository.deleteById(id);
 	}
-
+	
+	@Override 
+	public List<LostFoundItem> LostItemListByUser(String username){
+		return repository.LostItemListByUser(username);
+	}
+	
+	@Override 
+	public List<LostFoundItem> foundItemListByUser(String username){
+		return repository.foundItemListByUser(username);
+	}
 }

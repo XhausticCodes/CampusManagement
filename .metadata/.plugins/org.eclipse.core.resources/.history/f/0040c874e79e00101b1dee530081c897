@@ -1,0 +1,43 @@
+package edu.infosys.lostAndFoundApplication.config;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.http.HttpMethod;
+
+import edu.infosys.lostAndFoundApplication.service.CampusUserService;
+
+@Configuration
+@EnableMethodSecurity
+public class SystemConfig {
+
+    @Autowired
+    private EncoderConfig encoderConfig;
+
+    @Autowired
+    private CampusUserService service;
+
+    @Bean
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
+        return configuration.getAuthenticationManager();
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http.csrf().disable()
+            .authorizeHttpRequests(authorize ->
+                authorize
+                         // Allow public access to registration (POST) and login validation (GET)
+                         .requestMatchers(HttpMethod.POST, "/lost-found/login").permitAll()
+                         .requestMatchers(HttpMethod.GET, "/lost-found/login/{userId}/{password}").permitAll()
+                         // All other requests must be authenticated
+                         .anyRequest().authenticated()
+            );
+        return http.build();
+    }
+}

@@ -12,9 +12,15 @@ public interface LostFoundItemRepository extends JpaRepository<LostFoundItem, Lo
 	public Long findMaxId();
 	
 	@Query("SELECT a from  LostFoundItem a where foundDate is null")
-	public List<LostFoundItem> notFoundItemList();
+	public List<LostFoundItem> LostItemList();
 	
 	@Query("SELECT a from  LostFoundItem a where foundDate is not null")
 	public List<LostFoundItem> foundItemList();
+	
+	@Query("SELECT a from  LostFoundItem a where foundDate is null and username=?1")
+	public List<LostFoundItem> LostItemListByUser(String username);
+	
+	@Query("SELECT a from  LostFoundItem a where foundDate is not null and username=?1")
+	public List<LostFoundItem> foundItemListByUser(String username);
  
 }

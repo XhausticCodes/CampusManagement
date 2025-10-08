@@ -1,5 +1,6 @@
 package edu.infosys.lostAndFoundApplication.bean;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
@@ -18,12 +19,15 @@ public class LostFoundItem{
 	private String entryDate;
 	private String foundDate;
 	
+	@Column(length = 512)
+	private String imageUrl;
+	
 	public LostFoundItem() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
 	public LostFoundItem(Long itemId, String username, String userEmail, String itemName, String category, String color,
-			String brand, String location, String lostDate, String entryDate, String foundDate) {
+			String brand, String location, String lostDate, String entryDate, String foundDate, String imageUrl) {
 		super();
 		this.itemId = itemId;
 		this.username = username;
@@ -36,6 +40,7 @@ public class LostFoundItem{
 		this.lostDate = lostDate;
 		this.entryDate = entryDate;
 		this.foundDate = foundDate;
+		this.imageUrl = imageUrl;
 	}
 	public Long getItemId() {
 		return itemId;
@@ -103,10 +108,19 @@ public class LostFoundItem{
 	public void setFoundDate(String foundDate) {
 		this.foundDate = foundDate;
 	}
+	
+	public String getImageUrl() {
+		return imageUrl;
+	}
+	
+	public void setImageUrl(String imageUrl) {
+		this.imageUrl = imageUrl;
+	}
+	
 	@Override
 	public String toString() {
 		return "LostFoundItem [itemId=" + itemId + ", username=" + username + ", userEmail=" + userEmail + ", itemName="
 				+ itemName + ", category=" + category + ", color=" + color + ", brand=" + brand + ", location="
-				+ location + ", lostDate=" + lostDate + ", entryDate=" + entryDate + ", foundDate=" + foundDate + "]";
+				+ location + ", lostDate=" + lostDate + ", entryDate=" + entryDate + ", foundDate=" + foundDate + ", imageUrl =" + imageUrl + "]";
 	}
 }
